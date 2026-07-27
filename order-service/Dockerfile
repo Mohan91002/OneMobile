@@ -2,7 +2,7 @@
 # Build from the repo root:  docker build -f order-service/Dockerfile -t onemobile/order-service .
 
 # ---------- build stage ----------
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /workspace
 COPY pom.xml .
 COPY common-lib/pom.xml common-lib/
@@ -14,7 +14,7 @@ RUN mvn -q -pl order-service -am -DskipTests package \
  && java -Djarmode=layertools -jar order-service/target/*.jar extract --destination /app
 
 # ---------- runtime stage (distroless, non-root) ----------
-FROM gcr.io/distroless/java21-debian12:nonroot
+FROM gcr.io/distroless/java25-debian12:nonroot
 WORKDIR /app
 COPY --from=build /app/dependencies/ ./
 COPY --from=build /app/spring-boot-loader/ ./

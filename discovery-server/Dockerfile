@@ -3,7 +3,7 @@
 #   docker build -f discovery-server/Dockerfile -t onemobile/discovery-server .
 
 # ---------- build stage ----------
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /workspace
 # Cache dependencies first
 COPY pom.xml .
@@ -17,7 +17,7 @@ RUN mvn -q -pl discovery-server -am -DskipTests package \
  && java -Djarmode=layertools -jar discovery-server/target/*.jar extract --destination /app
 
 # ---------- runtime stage (distroless, non-root) ----------
-FROM gcr.io/distroless/java21-debian12:nonroot
+FROM gcr.io/distroless/java25-debian12:nonroot
 WORKDIR /app
 COPY --from=build /app/dependencies/ ./
 COPY --from=build /app/spring-boot-loader/ ./
