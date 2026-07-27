@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant OS as Order Service (Orchestrator)
+    participant K as Kafka
+    participant PS as Payment Service
+
+    C->>OS: POST /api/v1/orders
+    OS->>OS: TX: persist Order(CREATED) + reserve inventory + Outbox(OrderCreated, InventoryReserved, ProcessPayment)
+    OS-->>C: 202 Accepted {orderId, PAYMENT_PENDING}
+    Note over OS,K: Outbox relay publishes events after commit
+    OS->>K: ProcessPayment (command)
+    K->>PS: ProcessPayment
+    alt payment succeeds
+        PS->>PS: TX: charge PSP + persist Payment(CAPTURED) + Outbox(PaymentProcessed)
+        PS->>K: PaymentProcessed
+        K->>OS: PaymentProcessed
+        OS->>OS: Order -> CONFIRMED (saga complete)
+    else payment declined
+        PS->>PS: TX: persist Payment(FAILED) + Outbox(PaymentFailed)
+        PS->>K: PaymentFailed{reason}
+        K->>OS: PaymentFailed
+        OS->>OS: compensate: release inventory; Order -> CANCELLED
+    else PSP unavailable (transient)
+        PS-->>K: (no terminal event) consumer retries; saga stays PAYMENT_PENDING
+    end

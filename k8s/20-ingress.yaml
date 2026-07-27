@@ -1,0 +1,28 @@
+# Edge ingress: TLS terminates here (or at the gateway) and all API traffic is routed to the
+# API Gateway, which then does auth + fan-out to services. Assumes an ingress-nginx controller
+# and cert-manager-issued TLS secret.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: onemobile-ingress
+  namespace: onemobile
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "2m"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [api.onemobile.example.com]
+      secretName: onemobile-tls
+  rules:
+    - host: api.onemobile.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api-gateway
+                port:
+                  number: 8080

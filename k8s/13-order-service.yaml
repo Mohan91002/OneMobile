@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: onemobile
+  labels: { app: order-service }
+spec:
+  replicas: 3   # scales horizontally; SKIP LOCKED outbox + per-order Kafka keys keep it safe
+  selector:
+    matchLabels: { app: order-service }
+  template:
+    metadata:
+      labels: { app: order-service }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: order-service
+          image: onemobile/order-service:1.0.0
+          ports: [{ containerPort: 8082 }]
+          envFrom:
+            - configMapRef: { name: onemobile-config }
+            - secretRef:    { name: onemobile-secrets }
+          resources:
+            requests: { cpu: "500m", memory: "640Mi" }
+            limits:   { cpu: "1500m", memory: "1Gi" }
+          startupProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8082 }
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8082 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8082 }
+            periodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+  namespace: onemobile
+spec:
+  selector: { app: order-service }
+  ports:
+    - port: 8082
+      targetPort: 8082

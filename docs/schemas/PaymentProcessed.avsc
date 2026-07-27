@@ -1,0 +1,19 @@
+{
+  "type": "record",
+  "name": "PaymentProcessed",
+  "namespace": "com.onemobile.contracts.payment",
+  "doc": "Emitted when a payment for an order has been successfully captured.",
+  "fields": [
+    { "name": "eventId",     "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "occurredAt",  "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "traceId",     "type": ["null", "string"], "default": null },
+    { "name": "orderId",     "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "paymentId",   "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "pspReference","type": "string" },
+    {
+      "name": "amount",
+      "type": { "type": "bytes", "logicalType": "decimal", "precision": 12, "scale": 2 }
+    },
+    { "name": "currency",    "type": "string", "default": "USD" }
+  ]
+}

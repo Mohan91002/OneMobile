@@ -1,0 +1,44 @@
+# Non-secret configuration shared by all OneMobile services. Infra endpoints assume the backing
+# stores (postgres, kafka, redis, mongodb, keycloak) are provisioned in the same namespace via
+# their operators/Helm charts (see k8s/README.md).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: onemobile-config
+  namespace: onemobile
+data:
+  EUREKA_URI: "http://discovery-server:8761/eureka/"
+  KAFKA_BOOTSTRAP: "kafka-bootstrap:9092"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4318/v1/traces"
+
+  # OIDC: validate the public issuer, fetch keys from the in-cluster Keycloak service.
+  OIDC_ISSUER_URI: "https://auth.onemobile.example.com/realms/onemobile"
+  OIDC_JWKS_URI: "http://keycloak:8080/realms/onemobile/protocol/openid-connect/certs"
+
+  # Datastores (hosts/ports/db names — passwords live in the Secret)
+  ORDER_DB_HOST: "postgres-orders"
+  ORDER_DB_PORT: "5432"
+  ORDER_DB: "onemobile_orders"
+  ORDER_DB_USER: "orders"
+
+  PAYMENT_DB_HOST: "postgres-payments"
+  PAYMENT_DB_PORT: "5432"
+  PAYMENT_DB: "onemobile_payments"
+  PAYMENT_DB_USER: "payments"
+
+  REDIS_HOST: "redis-master"
+  REDIS_PORT: "6379"
+---
+# Secret values. In production these are managed by Vault / External Secrets / Sealed Secrets —
+# NEVER commit real credentials. `stringData` shown for readability of the blueprint.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: onemobile-secrets
+  namespace: onemobile
+type: Opaque
+stringData:
+  ORDER_DB_PASSWORD: "CHANGE_ME"
+  PAYMENT_DB_PASSWORD: "CHANGE_ME"
+  REDIS_PASSWORD: "CHANGE_ME"
+  MONGO_URI: "mongodb://users:CHANGE_ME@mongodb:27017/onemobile_users?authSource=admin"

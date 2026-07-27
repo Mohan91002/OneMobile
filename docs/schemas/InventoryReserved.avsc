@@ -1,0 +1,27 @@
+{
+  "type": "record",
+  "name": "InventoryReserved",
+  "namespace": "com.onemobile.contracts.order",
+  "doc": "Emitted when device stock has been reserved for an order (compensatable step).",
+  "fields": [
+    { "name": "eventId",       "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "occurredAt",    "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "traceId",       "type": ["null", "string"], "default": null },
+    { "name": "orderId",       "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "reservationId", "type": { "type": "string", "logicalType": "uuid" } },
+    {
+      "name": "reservedItems",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "ReservedItem",
+          "fields": [
+            { "name": "sku",      "type": "string" },
+            { "name": "quantity", "type": "int" }
+          ]
+        }
+      }
+    }
+  ]
+}

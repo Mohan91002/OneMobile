@@ -1,0 +1,21 @@
+{
+  "type": "record",
+  "name": "ProcessPayment",
+  "namespace": "com.onemobile.contracts.order",
+  "doc": "Command issued by the Order saga orchestrator asking Payment Service to charge.",
+  "fields": [
+    { "name": "eventId",    "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "occurredAt", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "traceId",    "type": ["null", "string"], "default": null },
+    { "name": "orderId",    "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "customerId", "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "currency",   "type": "string", "default": "USD" },
+    {
+      "name": "amount",
+      "type": { "type": "bytes", "logicalType": "decimal", "precision": 12, "scale": 2 }
+    },
+    { "name": "paymentMethodToken", "type": "string" },
+    { "name": "idempotencyKey",     "type": "string",
+      "doc": "Equal to orderId — guarantees exactly-once charge effect." }
+  ]
+}

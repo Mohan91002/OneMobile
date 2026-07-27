@@ -1,0 +1,38 @@
+{
+  "type": "record",
+  "name": "OrderCreated",
+  "namespace": "com.onemobile.contracts.order",
+  "doc": "Emitted when a customer order is accepted and persisted (status CREATED).",
+  "fields": [
+    { "name": "eventId",    "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "occurredAt", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "traceId",    "type": ["null", "string"], "default": null },
+    { "name": "orderId",    "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "customerId", "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "currency",   "type": "string", "default": "USD" },
+    {
+      "name": "totalAmount",
+      "type": { "type": "bytes", "logicalType": "decimal", "precision": 12, "scale": 2 }
+    },
+    {
+      "name": "lines",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderLine",
+          "fields": [
+            { "name": "sku",       "type": "string" },
+            { "name": "brand",     "type": "string" },
+            { "name": "quantity",  "type": "int" },
+            {
+              "name": "unitPrice",
+              "type": { "type": "bytes", "logicalType": "decimal", "precision": 12, "scale": 2 }
+            }
+          ]
+        }
+      }
+    },
+    { "name": "paymentMethodToken", "type": "string" }
+  ]
+}

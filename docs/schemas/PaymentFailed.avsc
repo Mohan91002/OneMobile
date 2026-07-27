@@ -1,0 +1,22 @@
+{
+  "type": "record",
+  "name": "PaymentFailed",
+  "namespace": "com.onemobile.contracts.payment",
+  "doc": "Emitted when a payment attempt for an order fails (declined or PSP error).",
+  "fields": [
+    { "name": "eventId",    "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "occurredAt", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "traceId",    "type": ["null", "string"], "default": null },
+    { "name": "orderId",    "type": { "type": "string", "logicalType": "uuid" } },
+    { "name": "paymentId",  "type": ["null", { "type": "string", "logicalType": "uuid" }], "default": null },
+    {
+      "name": "reason",
+      "type": {
+        "type": "enum",
+        "name": "FailureReason",
+        "symbols": ["DECLINED", "INSUFFICIENT_FUNDS", "FRAUD_SUSPECTED", "PSP_UNAVAILABLE", "TIMEOUT"]
+      }
+    },
+    { "name": "detail", "type": ["null", "string"], "default": null }
+  ]
+}

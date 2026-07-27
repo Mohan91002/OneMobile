@@ -1,0 +1,31 @@
+graph TB
+    subgraph edge[Edge]
+      GW[API Gateway<br/>Spring Cloud Gateway :8080]
+    end
+    subgraph platform[Platform services]
+      EUR[Discovery Server<br/>Eureka :8761]
+      US[User / Auth Service :8081]
+      OS[Order Service + Saga :8082]
+      PS[Payment Service :8083]
+    end
+    subgraph data[Datastores]
+      MG[(MongoDB)]
+      PG1[(PostgreSQL orders)]
+      PG2[(PostgreSQL payments)]
+      RD[(Redis)]
+    end
+    K[[Apache Kafka]]
+    KC[Keycloak :8180]
+
+    GW --> US
+    GW --> OS
+    GW --> PS
+    GW -. rate-limit .-> RD
+    GW -. JWKS .-> KC
+    US --> MG
+    US -. cache .-> RD
+    OS --> PG1
+    PS --> PG2
+    OS <--> K
+    PS <--> K
+    GW & US & OS & PS -. register .-> EUR
