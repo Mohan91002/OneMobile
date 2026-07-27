@@ -14,6 +14,12 @@
     <name>OneMobile API Gateway</name>
 
     <dependencies>
+        <!-- Shared events, DTOs (ApiError), security constants (IdentityHeaders) -->
+        <dependency>
+            <groupId>com.onemobile</groupId>
+            <artifactId>common-lib</artifactId>
+        </dependency>
+
         <!-- Reactive edge gateway -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
