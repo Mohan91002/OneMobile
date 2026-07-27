@@ -1,5 +1,13 @@
 # OneMobile — Order Management Platform
 
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Java](https://img.shields.io/badge/Java-21%2B-orange.svg?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F.svg?logo=springboot&logoColor=white)
+![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2023.0-6DB33F.svg?logo=spring&logoColor=white)
+![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-event--driven-231F20.svg?logo=apachekafka&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-distroless-2496ED.svg?logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-ready-326CE5.svg?logo=kubernetes&logoColor=white)
+
 > A production-grade, event-driven **Order Management System** for selling multi-brand
 > mobile phones and devices, built with **Java 21**, **Spring Boot 3.x** and **Spring Cloud**.
 
@@ -106,6 +114,10 @@ curl -X POST http://localhost:8080/api/v1/orders \
 2. `docs/diagrams/` — rendered Mermaid diagrams.
 3. `docs/schemas/` — the Avro event contracts.
 4. `k8s/README.md` — deploying to Kubernetes.
+
+## 6. License
+
+Released under the **MIT License** — see [LICENSE](LICENSE).
 
 ---
 *Reference implementation — see `docs/ARCHITECTURE.md` for the production hardening checklist.*
