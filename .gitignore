@@ -22,6 +22,10 @@ build/
 logs/
 *.log
 
+# Stray runtime artifacts
+*.pid
+.codecarbon*
+
 # OS
 .DS_Store
 Thumbs.db
